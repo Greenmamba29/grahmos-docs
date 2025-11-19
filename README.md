@@ -8,7 +8,7 @@ This site is deployed on Netlify and consists of static HTML, CSS, and JavaScrip
 
 ### Quick Deploy to Netlify
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/YOUR_USERNAME/grahmos-docs)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Greenmamba29/grahmos-docs)
 
 ### Manual Deployment
 
