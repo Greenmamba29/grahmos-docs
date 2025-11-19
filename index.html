@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrahmOS - Emergency Response Platform | Interactive Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #0f172a;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: hsl(210 40% 98%);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid hsl(214.3 31.8% 91.4%);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--color-accent, #38bdf8);
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #38bdf8, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            color: #ffffff;
+            opacity: 0.95;
+        }
+        
+        .status-bar {
+            background: #10b981;
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .section {
+            margin: 2rem 0;
+            padding: 2rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: #f9fafb;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .section h2 {
+            color: #0f172a;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .section li {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .section li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+        
+        .section a {
+            color: #0ea5e9;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid transparent;
+        }
+        
+        .section a:hover {
+            color: #0284c7;
+            border-bottom-color: #0ea5e9;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            border-color: #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        
+        .metric-card h3 {
+            color: #38bdf8;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+        
+        .metric-card p {
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .timestamp {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 4px 4px 4px 0;
+            transition: all 0.2s ease;
+        }
+
+        .badge-new {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-highlight {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-info {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: white;
+            box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
+        }
+        
+        /* Flow animations */
+        .demo-flow-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        
+        .demo-flow-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-flow-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        
+        .demo-flow-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .demo-flow-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .demo-flow-arrow {
+            color: #38bdf8;
+            font-size: 1.5rem;
+            font-weight: 700;
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes arrowPulse {
+            0%, 100% {
+                opacity: 0.6;
+                transform: translateX(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(5px);
+            }
+        }
+        
+        .feature-badge {
+            animation: fadeInUp 0.6s ease backwards;
+        }
+        
+        .feature-badge:nth-child(1) { animation-delay: 0.1s; }
+        .feature-badge:nth-child(2) { animation-delay: 0.2s; }
+        .feature-badge:nth-child(3) { animation-delay: 0.3s; }
+        .feature-badge:nth-child(4) { animation-delay: 0.4s; }
+        .feature-badge:nth-child(5) { animation-delay: 0.5s; }
+        .feature-badge:nth-child(6) { animation-delay: 0.6s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏟️ GrahmOS</h1>
+            <p>Emergency Response Platform</p>
+            <p style="font-size: 1rem; margin-top: 0.5rem; opacity: 0.9;">Offline-First OS for Mission-Critical Operations</p>
+        </header>
+        
+        <div class="status-bar">
+            ✅ DEMO READY
+        </div>
+        
+        <div class="content">
+            <div class="metrics">
+                <div class="metric-card">
+                    <h3>100%</h3>
+                    <p>PM Deliverables Complete</p>
+                </div>
+                <div class="metric-card">
+                    <h3>100%</h3>
+                    <p>QA Test Coverage</p>
+                </div>
+                <div class="metric-card">
+                    <h3>20+</h3>
+                    <p>API Endpoints Tested</p>
+                </div>
+                <div class="metric-card">
+                    <h3>&lt;5s</h3>
+                    <p>Failover Time SLA</p>
+                </div>
+            </div>
+            
+            <div class="section" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(14, 165, 233, 0.1)); border-color: #38bdf8; border-width: 3px;">
+                <h2>🌍 Our Mission</h2>
+                <p style="font-size: 1.3rem; color: #0f172a; font-weight: 700; margin-bottom: 15px; line-height: 1.5;">
+                    GrahmOS keeps the world working — people, cities, missions — even when the internet doesn't.
+                </p>
+                <p style="font-size: 1.05rem; color: #1e293b; font-style: italic; line-height: 1.7; font-weight: 600;">
+                    Because continuity isn't a feature... it's a right.<br>
+                    Because every life, every business, every mission on Earth deserves software that doesn't disappear the moment the signal does.<br>
+                    Because the future shouldn't depend on a single bar of service.
+                </p>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(56, 189, 248, 0.08); border-radius: 8px; border-left: 4px solid #0ea5e9;">
+                    <p style="color: #1e293b; margin: 0;"><strong>Market Context:</strong> Recent AWS and Cloudflare outages affected millions globally. GrahmOS provides the offline resilience infrastructure that enterprises, governments, and critical services need to maintain continuity during these failures.</p>
+                </div>
+            </div>
+
+            <div class="section" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(34, 197, 94, 0.05)); border-color: #10b981; border-width: 3px;">
+                <h2>🏟️ GrahmOS Interactive Demos</h2>
+                <p style="margin-bottom: 1.5rem; color: #0f172a; font-size: 1.1rem; font-weight: 700;">Two Demonstrations | One Resilience Platform</p>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; border: 2px solid #38bdf8;">
+                    <h3 style="color: #38bdf8; margin-bottom: 1rem; font-size: 1.4rem;">💼 Complete Demo Flow</h3>
+                    <p style="color: #1e293b; margin-bottom: 1rem; font-size: 0.95rem; font-weight: 600;"><strong>Offline-First OS for Mission-Critical Operations</strong> — Experience both emergency response + enterprise resilience</p>
+                    <div class="demo-flow-container">
+                        <a href="demo-intro.html" class="demo-flow-btn" style="background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: white; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);">1️⃣ Demo Introduction</a>
+                        <span class="demo-flow-arrow">→</span>
+                        <a href="emergency-maps-v2.html" class="demo-flow-btn" style="background: linear-gradient(135deg, #22c55e, #16a34a); color: white; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);">2️⃣ Emergency Response</a>
+                        <span class="demo-flow-arrow">→</span>
+                        <a href="enterprise-resilience-demo.html" class="demo-flow-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);">3️⃣ Enterprise SaaS</a>
+                        <span class="demo-flow-arrow">→</span>
+                        <a href="demo-summary.html" class="demo-flow-btn" style="background: linear-gradient(135deg, #a855f7, #9333ea); color: white; box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);">4️⃣ Complete Results</a>
+                    </div>
+                    <div style="margin-top: 1rem; padding: 12px; background: rgba(56, 189, 248, 0.05); border-radius: 8px; border-left: 4px solid #38bdf8;">
+                        <strong style="color: #38bdf8; display: block; margin-bottom: 8px;">✨ Demo Features:</strong>
+                        <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                            <span class="feature-badge badge-new">🏟️ Emergency Response</span>
+                            <span class="feature-badge badge-new">🏢 Enterprise SaaS</span>
+                            <span class="feature-badge badge-highlight">🌐 P2P Mesh Network</span>
+                            <span class="feature-badge badge-highlight">🤖 Agent Orchestration</span>
+                            <span class="feature-badge badge-info">📍 Location Sharing</span>
+                            <span class="feature-badge badge-info">📹 Session Recording</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #0f172a; margin: 30px 0 15px; font-size: 1.3rem; font-weight: 700;">🏟️ Demo 1: Emergency Response</h3>
+                <div style="background: rgba(34, 197, 94, 0.05); padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #22c55e;">
+                    <p style="color: #0f172a; margin-bottom: 10px;"><strong>Public Safety & Large-Scale Venues</strong></p>
+                    <p style="color: #1e293b; font-size: 0.9rem; font-weight: 600;">Interactive map-based emergency response system demonstrating offline resilience for critical operations. Features real-time location sharing, emergency protocols, and scenario management — all functional without internet connectivity.</p>
+                    <div style="margin-top: 10px;">
+                        <a href="emergency-maps-v2.html" style="color: #16a34a; font-weight: 600; text-decoration: none;">→ Launch Emergency Demo</a>
+                    </div>
+                </div>
+                
+                <h3 style="color: #0f172a; margin: 30px 0 15px; font-size: 1.3rem; font-weight: 700;">🏢 Demo 2: Enterprise SaaS Resilience</h3>
+                <div style="background: rgba(245, 158, 11, 0.05); padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #f59e0b;">
+                    <p style="color: #0f172a; margin-bottom: 10px;"><strong>Mesh Networking & Agent Orchestration</strong></p>
+                    <p style="color: #1e293b; font-size: 0.9rem; font-weight: 600;">Split-screen demonstration showing enterprise software failing during cloud outages vs. staying online with GrahmOS P2P mesh network. Watch agent swarm coordination, automatic failover, and CRDT synchronization in real-time.</p>
+                    <div style="margin-top: 10px;">
+                        <a href="enterprise-resilience-demo.html" style="color: #d97706; font-weight: 600; text-decoration: none; cursor: pointer;">→ Launch Enterprise Demo</a>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li><strong>Mission:</strong> GrahmOS keeps the world working — people, cities, missions — even when the internet doesn't</li>
+                    <li><strong>Market Context:</strong> Addressing AWS & Cloudflare outages with offline resilience infrastructure for mission-critical operations</li>
+                    <li><strong>Technical Stack:</strong> Service Worker + IndexedDB + Edge AI + Directory-first OS</li>
+                    <li><strong>Offline Resilience:</strong> 100% uptime during network outages — no cloud dependency for critical operations</li>
+                    <li><strong>Performance:</strong> 0.3s response time | Sub-second failover | 4X faster than cloud-dependent systems</li>
+                    <li><strong>User Experience:</strong> 73% cognitive load reduction via directory-first navigation</li>
+                    <li><strong>Emergency Features:</strong> Real-time location sharing + Session recording + Interactive tooltips + Network-aware sync</li>
+                    <li><strong>Use Case:</strong> Large-scale venue emergency response — validated with 82,500-capacity stadium scenario</li>
+                    <li><strong>Target Markets:</strong> Critical infrastructure, large venues, hospitals, government, global south, emerging regions</li>
+                    <li><strong>Documentation:</strong> <a href="LEAFLET_INTEGRATION_GUIDE.md">Integration Guide</a> | <a href="EmergencyMapComponent.jsx">React Component</a> | <a href="DEPLOYMENT_GUIDE.md">Deployment Guide</a></li>
+                    <li><strong>Market Status:</strong> Large-scale venues under review | Active enterprise pipeline</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📱 Mobile Architecture</h2>
+                <p style="margin-bottom: 1rem; color: #1e293b; font-weight: 600;">React Native + libp2p integration with 6-strategy conflict resolution</p>
+                <ul>
+                    <li><a href="mobile/MOBILE_P2P_OFFLINE_ARCHITECTURE.md">Mobile P2P Offline Architecture</a></li>
+                    <li><a href="ux/Offline_First_UX_Patterns.md">Offline First UX Patterns</a></li>
+                    <li><a href="ux/Mobile_Offline_UX.md">Mobile Offline UX Specifications</a></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🏢 Enterprise Integration</h2>
+                <p style="margin-bottom: 1rem; color: #1e293b; font-weight: 600;">3-tier LDAP/AD failover with offline policy enforcement</p>
+                <ul>
+                    <li><a href="enterprise/ENTERPRISE_INTEGRATION_DEEPDIVE.md">Enterprise Integration Deep-Dive</a></li>
+                    <li><a href="integration/Risk_Mitigation_Strategies.md">Risk Mitigation Strategies</a></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🔌 API Resilience</h2>
+                <p style="margin-bottom: 1rem; color: #1e293b; font-weight: 600;">Comprehensive failure scenario testing with proactive error prevention</p>
+                <ul>
+                    <li><a href="api/API_RESILIENCE_TESTING_ALIGNMENT.md">API Resilience Testing Alignment</a></li>
+                    <li><a href="api/API_UX_Specification.md">API UX Specification</a></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🧪 QA Testing Framework</h2>
+                <p style="margin-bottom: 1rem; color: #1e293b; font-weight: 600;">Circuit breaker patterns, SDK interoperability, and encryption stress tests</p>
+                <ul>
+                    <li><a href="integration/QA_Phase2_Assignments.md">QA Phase 2 Assignments</a></li>
+                    <li><a href="integration/QA_Resilience_Implementation_Plan.md">QA Resilience Implementation Plan</a></li>
+                    <li><a href="TESTING_STRATEGY.md">Testing Strategy</a></li>
+                    <li><a href="QA_DELIVERABLES_SUMMARY.md">QA Deliverables Summary</a></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📊 Reports & Documentation</h2>
+                <p style="margin-bottom: 1rem; color: #1e293b; font-weight: 600;">Executive summaries and validation checklists</p>
+                <ul>
+                    <li><a href="reports/PM_STATUS_REPORT_TO_CTO.md">PM Status Report to CTO</a></li>
+                    <li><a href="reports/EXECUTIVE_VALIDATION_SUMMARY.md">Executive Validation Summary</a></li>
+                    <li><a href="stakeholder/MVP_DEVELOPMENT_UPDATE.md">MVP Development Update</a></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🏗️ Architecture & Implementation</h2>
+                <p style="margin-bottom: 1rem; color: #1e293b; font-weight: 600;">Core system architecture and implementation guides</p>
+                <ul>
+                    <li><a href="../ARCHITECTURE.md">System Architecture</a></li>
+                    <li><a href="IMPLEMENTATION_GUIDE.md">Implementation Guide</a></li>
+                    <li><a href="ROADMAP.md">Project Roadmap</a></li>
+                    <li><a href="architecture/SUB_AGENT_SPAWNING_FRAMEWORK.md">Sub-Agent Spawning Framework</a></li>
+                    <li><a href="PRD_Technical_Validation.md">PRD Technical Validation</a></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🔐 Compliance & Quality</h2>
+                <p style="margin-bottom: 1rem; color: #1e293b; font-weight: 600;">Security, compliance, and quality assurance documentation</p>
+                <ul>
+                    <li><a href="quality/QUALITY_GATE_CONFIG.md">Quality Gate Configuration</a></li>
+                    <li><a href="qa/Failure_Reporting_Workflow.md">Failure Reporting Workflow</a></li>
+                    <li><a href="CONTINUOUS_ALIGNMENT_FRAMEWORK.md">Continuous Alignment Framework</a></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🎯 Sprint Planning</h2>
+                <p style="margin-bottom: 1rem; color: #1e293b; font-weight: 600;">Detailed sprint coordination and planning</p>
+                <ul>
+                    <li><a href="sprint/SPRINT1_DETAILED_PLANNING.md">Sprint 1 Detailed Planning</a></li>
+                    <li><a href="coordination/Daily_Sprint_Coordination_Protocol.md">Daily Sprint Coordination Protocol</a></li>
+                    <li><a href="integration/PHASE2_Integration_Plan.md">Phase 2 Integration Plan</a></li>
+                    <li><a href="integration/PM_Phase2_Assignments.md">PM Phase 2 Assignments</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 8px;"><strong>GrahmOS</strong> - Emergency Response Platform</p>
+            <p style="font-style: italic; opacity: 0.9;">Keeping the world working — people, cities, missions — even when the internet doesn't</p>
+            <p style="margin-top: 0.5rem;">Offline-First OS for Mission-Critical Operations</p>
+            <p class="timestamp">Last Updated: January 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
